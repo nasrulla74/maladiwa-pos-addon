@@ -4,6 +4,7 @@
         <xpath expr="//html[@id='pos-receipt']/head" position="inside">
             <style t-if="extra_data.get('maladiwa_manual_ticket')">
                 html#pos-receipt { font-size: 12px !important; overflow-wrap: anywhere; }
+                html#pos-receipt .preset-name { display: none !important; }
                 html#pos-receipt .text-small { font-size: 11px !important; line-height: 1.25 !important; }
                 html#pos-receipt .text-normal,
                 html#pos-receipt .text-large { font-size: 12px !important; line-height: 1.25 !important; }

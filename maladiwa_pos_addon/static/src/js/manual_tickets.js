@@ -16,6 +16,7 @@ patch(ControlButtons.prototype, {
     const generator = printer.getGenerator({ models: printer.data.models, order });
     const tickets = generator.generatePreparationData(categoryIds, {
       maladiwaTicketType: type,
+      maladiwaManualTicket: true,
       orderChange: {
         addedQuantity: order.lines
           .filter((line) => line.qty > 0)

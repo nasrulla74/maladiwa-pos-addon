@@ -40,7 +40,7 @@ patch(GeneratePrinterData.prototype, {
     const label = labels[opts?.maladiwaTicketType];
     if (label) {
       for (const ticket of tickets) {
-        ticket.changes.title = `${label} - ${ticket.changes.title}`;
+        ticket.changes.title = opts.maladiwaManualTicket ? label : `${label} - ${ticket.changes.title}`;
       }
     }
     return tickets;
