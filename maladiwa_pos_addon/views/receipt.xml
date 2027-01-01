@@ -26,7 +26,7 @@
         </xpath>
         <xpath expr="//body/div[hasclass('pos-receipt')]" position="attributes">
             <attribute name="style"/>
-            <attribute name="t-att-style">'padding-top: 4px !important;' if extra_data.get('maladiwa_manual_ticket') else 'padding-top: 80px !important;'</attribute>
+            <attribute name="t-att-style">(extra_data.get('maladiwa_manual_ticket') and 'padding-top: 4px !important;') or 'padding-top: 80px !important;'</attribute>
         </xpath>
     </template>
 
