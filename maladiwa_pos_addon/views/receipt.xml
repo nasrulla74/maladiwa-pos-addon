@@ -10,6 +10,11 @@
                 html#pos-receipt .text-large { font-size: 12px !important; line-height: 1.25 !important; }
                 html#pos-receipt .text-huge { font-size: 14px !important; line-height: 1.25 !important; }
                 html#pos-receipt .text-insane { font-size: 16px !important; line-height: 1.25 !important; }
+                html#pos-receipt [name="new-changes-internal-note"] > .text-italic {
+                    font-size: 16px !important;
+                    font-weight: 700;
+                    font-style: normal !important;
+                }
                 html#pos-receipt .pos-receipt > hr {
                     margin: 4px 0;
                     border-top-width: 1px !important;
