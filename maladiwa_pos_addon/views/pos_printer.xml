@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_printer_form_maladiwa" model="ir.ui.view">
+        <field name="name">pos.printer.form.maladiwa</field>
+        <field name="model">pos.printer</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_printer_form"/>
+        <field name="arch" type="xml">
+            <field name="product_categories_ids" position="before">
+                <field name="maladiwa_ticket_type" invisible="use_type != 'preparation'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

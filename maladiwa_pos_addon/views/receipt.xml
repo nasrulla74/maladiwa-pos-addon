@@ -6,6 +6,22 @@
         priority="90"
     >
         <xpath expr="//html[@id='pos-receipt']/head" position="inside">
+            <style t-if="extra_data.get('maladiwa')">
+                @media print {
+                    @page { margin: 2mm; }
+                    html#pos-receipt {
+                        width: 100% !important;
+                        margin: 0 !important;
+                        font-size: 12px !important;
+                    }
+                    #pos-receipt body { margin: 0; }
+                    #pos-receipt .maladiwa-receipt {
+                        padding: 0;
+                        overflow-wrap: anywhere;
+                    }
+                    #pos-receipt .maladiwa-right { padding-left: 4px !important; }
+                }
+            </style>
             <style>
                 .maladiwa-receipt {
                     padding: 12px 20px;

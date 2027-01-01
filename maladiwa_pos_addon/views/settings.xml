@@ -9,6 +9,11 @@
                 <block title="Maladiwa Restaurant" id="maladiwa_restaurant">
 
                     <setting
+                        string="Kitchen and bar tickets"
+                        help="In Preparation Printers, add one printer record for KOT with your Food POS categories and one for BOT with your Beverage POS categories. Use distinct categories for each ticket. Both records can use the same printer address. Automatic customer receipt printing is a separate setting."
+                    />
+
+                    <setting
                         string="Prepare dine-in service charge"
                         help="Creates a 10% dine-in preset and a no-charge takeaway preset. Close the POS session first."
                     >
