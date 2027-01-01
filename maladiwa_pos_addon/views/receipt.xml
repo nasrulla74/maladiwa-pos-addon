@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <template id="manual_ticket_maladiwa" inherit_id="point_of_sale.pos_order_change_receipt">
+        <xpath expr="//html[@id='pos-receipt']/head" position="inside">
+            <style t-if="extra_data.get('maladiwa_manual_ticket')">
+                @media print {
+                    @page { margin: 2mm; }
+                    html#pos-receipt {
+                        width: 100% !important;
+                        margin: 0 !important;
+                        font-size: 12px !important;
+                        overflow-wrap: anywhere;
+                    }
+                    #pos-receipt body { margin: 0; }
+                }
+            </style>
+        </xpath>
+    </template>
+
     <template
         id="receipt_maladiwa"
         inherit_id="point_of_sale.pos_order_receipt"

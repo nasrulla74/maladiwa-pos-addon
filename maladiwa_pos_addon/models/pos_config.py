@@ -9,6 +9,14 @@ class PosConfig(models.Model):
 
     maladiwa_receipt_enabled = fields.Boolean("Maladiwa receipt")
 
+    maladiwa_kot_category_ids = fields.Many2many(
+        "pos.category", "maladiwa_pos_kot_category_rel", string="Food POS categories"
+    )
+
+    maladiwa_bot_category_ids = fields.Many2many(
+        "pos.category", "maladiwa_pos_bot_category_rel", string="Beverage POS categories"
+    )
+
     maladiwa_usd_rate = fields.Float(
         "MVR per USD",
         default=15.42,
