@@ -3,17 +3,30 @@
     <template id="manual_ticket_maladiwa" inherit_id="point_of_sale.pos_order_change_receipt">
         <xpath expr="//html[@id='pos-receipt']/head" position="inside">
             <style t-if="extra_data.get('maladiwa_manual_ticket')">
+                html#pos-receipt { font-size: 12px !important; overflow-wrap: anywhere; }
+                html#pos-receipt .text-small { font-size: 11px !important; line-height: 1.25 !important; }
+                html#pos-receipt .text-normal,
+                html#pos-receipt .text-large { font-size: 12px !important; line-height: 1.25 !important; }
+                html#pos-receipt .text-huge { font-size: 14px !important; line-height: 1.25 !important; }
+                html#pos-receipt .text-insane { font-size: 16px !important; line-height: 1.25 !important; }
+                html#pos-receipt .pos-receipt > hr {
+                    margin: 4px 0;
+                    border-top-width: 1px !important;
+                }
+                html#pos-receipt .pos-receipt-body { padding-bottom: 4px !important; }
                 @media print {
                     @page { margin: 2mm; }
                     html#pos-receipt {
                         width: 100% !important;
                         margin: 0 !important;
-                        font-size: 12px !important;
-                        overflow-wrap: anywhere;
                     }
                     #pos-receipt body { margin: 0; }
                 }
             </style>
+        </xpath>
+        <xpath expr="//body/div[hasclass('pos-receipt')]" position="attributes">
+            <attribute name="style"/>
+            <attribute name="t-att-style">'padding-top: 4px !important;' if extra_data.get('maladiwa_manual_ticket') else 'padding-top: 80px !important;'</attribute>
         </xpath>
     </template>
 
