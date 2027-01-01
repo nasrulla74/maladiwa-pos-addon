@@ -2,20 +2,18 @@
 <templates xml:space="preserve">
     <t t-name="maladiwa_pos_addon.ManualTickets" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('control-buttons-modal')]" position="inside">
-            <t t-call="point_of_sale.controlButton" btnText.translate="Print KOT"
-               t-if="this.pos.config.maladiwa_kot_category_ids?.length">
-                <t t-set="icon" t-value="'print'"/>
-                <t t-set="btnClasses" t-value="'btn-secondary'"/>
-                <t t-set="disabled" t-value="!this.currentOrder?.lines.length"/>
-                <t t-set="onClick" t-value="() => this.printMaladiwaTicket('kot')"/>
-            </t>
-            <t t-call="point_of_sale.controlButton" btnText.translate="Print BOT"
-               t-if="this.pos.config.maladiwa_bot_category_ids?.length">
-                <t t-set="icon" t-value="'print'"/>
-                <t t-set="btnClasses" t-value="'btn-secondary'"/>
-                <t t-set="disabled" t-value="!this.currentOrder?.lines.length"/>
-                <t t-set="onClick" t-value="() => this.printMaladiwaTicket('bot')"/>
-            </t>
+            <button type="button" class="control-button btn btn-secondary btn-lg"
+                    t-if="this.pos.config.maladiwa_ticket_category_ids?.kot?.length"
+                    t-att-disabled="!this.currentOrder?.lines.length"
+                    t-on-click="() => this.printMaladiwaTicket('kot')">
+                Print KOT
+            </button>
+            <button type="button" class="control-button btn btn-secondary btn-lg"
+                    t-if="this.pos.config.maladiwa_ticket_category_ids?.bot?.length"
+                    t-att-disabled="!this.currentOrder?.lines.length"
+                    t-on-click="() => this.printMaladiwaTicket('bot')">
+                Print BOT
+            </button>
         </xpath>
     </t>
 </templates>

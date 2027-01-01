@@ -17,6 +17,21 @@ class PosConfig(models.Model):
         "pos.category", "maladiwa_pos_bot_category_rel", string="Beverage POS categories"
     )
 
+    maladiwa_ticket_category_ids = fields.Json(compute="_compute_maladiwa_ticket_category_ids")
+
+    @api.depends("maladiwa_kot_category_ids", "maladiwa_bot_category_ids")
+    def _compute_maladiwa_ticket_category_ids(self):
+        categories = self.env["pos.category"].with_context(active_test=False)
+        for config in self:
+            config.maladiwa_ticket_category_ids = {
+                ticket_type: categories.search([("id", "child_of", selected.ids)]).ids
+                if selected else []
+                for ticket_type, selected in (
+                    ("kot", config.maladiwa_kot_category_ids),
+                    ("bot", config.maladiwa_bot_category_ids),
+                )
+            }
+
     maladiwa_usd_rate = fields.Float(
         "MVR per USD",
         default=15.42,

@@ -11,9 +11,7 @@ patch(ControlButtons.prototype, {
 
   async printMaladiwaTicket(type) {
     const order = this.currentOrder;
-    const config = this.pos.config;
-    const categories = type === 'kot' ? config.maladiwa_kot_category_ids : config.maladiwa_bot_category_ids;
-    const categoryIds = new Set(categories.map((category) => category.id));
+    const categoryIds = new Set(this.pos.config.maladiwa_ticket_category_ids?.[type]);
     const printer = this.pos.ticketPrinter;
     const generator = printer.getGenerator({ models: printer.data.models, order });
     const tickets = generator.generatePreparationData(categoryIds, {

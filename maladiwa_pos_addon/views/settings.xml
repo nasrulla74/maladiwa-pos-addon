@@ -10,7 +10,7 @@
 
                     <setting
                         string="Manual kitchen and bar tickets"
-                        help="Choose POS categories for the Print KOT and Print BOT buttons in the register’s More options menu. Both buttons use the POS receipt printer or the browser print dialog. Leave Preparation Printers empty for manual-only tickets."
+                        help="Choose POS categories for Print KOT and Print BOT. Each selection includes its subcategories. Both buttons use the POS receipt printer or browser print dialog. Leave Preparation Printers empty for manual-only tickets."
                     >
                         <div class="content-group">
                             <div class="mt16">
